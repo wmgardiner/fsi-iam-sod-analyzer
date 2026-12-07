@@ -33,5 +33,14 @@ class TestSodAnalyzer(unittest.TestCase):
         self.assertIn("No Segregation of Duties violations", format_markdown(violations))
 
 
+    def test_breakglass_key_and_orgpolicy_conflict(self) -> None:
+        bindings = [
+            {"role": "roles/iam.serviceAccountKeyAdmin", "members": ["user:ops@bank.example"]},
+            {"role": "roles/orgpolicy.policyAdmin", "members": ["user:ops@bank.example"]},
+        ]
+        violations = SodAnalyzer().analyze(bindings)
+        self.assertEqual([v.rule_id for v in violations], ["SOD-BG-001"])
+
+
 if __name__ == "__main__":
     unittest.main()
