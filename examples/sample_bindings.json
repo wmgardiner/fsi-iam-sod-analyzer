@@ -1,0 +1,20 @@
+{
+  "bindings": [
+    {
+      "role": "roles/payments.initiator",
+      "members": ["user:alice@bank.example", "user:bob@bank.example"]
+    },
+    {
+      "role": "roles/payments.approver",
+      "members": ["user:alice@bank.example", "user:carol@bank.example"]
+    },
+    {
+      "role": "roles/cloudkms.admin",
+      "members": ["serviceAccount:kms-ops@bank.iam.gserviceaccount.com"]
+    },
+    {
+      "role": "roles/storage.objectViewer",
+      "members": ["serviceAccount:kms-ops@bank.iam.gserviceaccount.com", "user:bob@bank.example"]
+    }
+  ]
+}
