@@ -47,4 +47,12 @@ DEFAULT_SOD_RULES: Tuple[SodRule, ...] = (
         framework="PCI-DSS v4.0 10.3.2 / APRA CPS 234",
         remediation="Isolate audit logging administration in a separate security-owned GCP project.",
     ),
+    SodRule(
+        rule_id="SOD-BG-001",
+        title="Service account key creator also holds organization policy admin",
+        severity="critical",
+        conflicting_roles=frozenset({"roles/iam.serviceAccountKeyAdmin", "roles/orgpolicy.policyAdmin"}),
+        framework="APRA CPS 234 / ISO 27001 A.5.3",
+        remediation="Prevent org policy administrators from minting long-lived service account keys.",
+    ),
 )
